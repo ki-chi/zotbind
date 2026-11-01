@@ -27,7 +27,7 @@ var ZotBindUI = {
         menuType: "submenu",
         l10nID: "zotbind-menu-root",
         icon: rootURI + "icons/zotbind.svg",
-        onShowing: (_event, context) => context.setVisible(Boolean(context.collectionTreeRow && context.collectionTreeRow.isCollection())),
+        onShowing: (_event, context) => context.setVisible(Boolean(this.contextCollection(context))),
         menus: [
           {
             menuType: "menuitem",
@@ -74,7 +74,11 @@ var ZotBindUI = {
   },
 
   contextCollection(context) {
-    let row = context && context.collectionTreeRow;
+    if (!context) return null;
+    // Zotero 10's singular getter throws. Require exactly one selected row so
+    // commands never silently bind or synchronize an arbitrary collection.
+    let rows = context.collectionTreeRows;
+    let row = rows ? (rows.length === 1 ? rows[0] : null) : context.collectionTreeRow;
     return row && row.isCollection() ? row.ref : null;
   },
 

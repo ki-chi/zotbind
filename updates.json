@@ -3,13 +3,13 @@
     "zotbind@kiichi.dev": {
       "updates": [
         {
-          "version": "0.1.3",
-          "update_link": "https://github.com/kiichi/zotbind/releases/download/v0.1.3/zotbind-0.1.3.xpi",
-          "update_hash": "sha256:f781aefc98ac5bd0a7133f9d3c513dd1f126497bbe18a765fe6fecf79241efd5",
+          "version": "0.1.4",
+          "update_link": "https://github.com/kiichi/zotbind/releases/download/v0.1.4/zotbind-0.1.4.xpi",
+          "update_hash": "sha256:5a26ae6f8de7b74b3524d497fd90573389c7c0a965fbc2285ac481e1ac1bf85d",
           "applications": {
             "zotero": {
               "strict_min_version": "9.0",
-              "strict_max_version": "9.0.*"
+              "strict_max_version": "10.0.*"
             }
           }
         }

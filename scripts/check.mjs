@@ -10,7 +10,7 @@ let errors = [];
 if (manifest.manifest_version !== 2) errors.push("manifest_version must be 2");
 let zotero = manifest.applications && manifest.applications.zotero;
 if (!zotero || zotero.strict_min_version !== "9.0") errors.push("strict_min_version must be 9.0");
-if (!zotero || !/^9\.0(?:\.\*)?$/.test(zotero.strict_max_version)) errors.push("strict_max_version must match the tested Zotero 9 range");
+if (!zotero || zotero.strict_max_version !== "10.0.*") errors.push("strict_max_version must match the supported Zotero 10.0 range");
 if (!zotero || !/^https:\/\//.test(zotero.update_url)) errors.push("update_url must use HTTPS");
 
 async function walk(directory) {

@@ -1,4 +1,4 @@
-/* Zotero 9 API adapter. Domain reconciliation does not call Zotero APIs directly. */
+/* Zotero API adapter. Domain reconciliation does not call Zotero APIs directly. */
 var ZotBindZoteroAdapter = {
   getCollection(libraryID, collectionKey) {
     return Zotero.Collections.getByLibraryAndKey(Number(libraryID), collectionKey);

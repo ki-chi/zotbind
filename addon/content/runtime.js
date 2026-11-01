@@ -5,7 +5,7 @@ var ZotBindRuntime = {
   notifierID: null,
   started: false,
 
-  async start({ id, rootURI }) {
+  async start({ id, version, rootURI }) {
     if (this.started) return;
     this.started = true;
     this.id = id;
@@ -16,7 +16,7 @@ var ZotBindRuntime = {
     this.notifierID = ZotBindZoteroAdapter.registerNotifier((event, type, ids, extraData) => this.onNotify(event, type, ids, extraData));
     Zotero.ZotBind = this.publicAPI();
     await ZotBindSync.startupCheck();
-    Zotero.debug("ZotBind 0.1.3 startup complete");
+    Zotero.debug(`ZotBind ${version} startup complete`);
     setTimeout(() => this.resumePendingPrompts(), 500);
   },
 
